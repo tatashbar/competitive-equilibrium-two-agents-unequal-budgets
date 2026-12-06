@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 6 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24884592 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24884593 .
+
 ## What this is
 
 A paper (`paper/ce_two_agents.pdf`, 12 pages, with its LaTeX source), the programs behind every result
