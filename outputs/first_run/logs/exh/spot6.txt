@@ -1,0 +1,1 @@
+m=6, 150 random pairs, ratios tested 26; failures by ratio: {'1': 33}

@@ -1,0 +1,6 @@
+(1) consecutive Pareto splits: S={2,5}, S'={2,3,5}: OK; distinct bundle values: True
+(2) A, x free: min R (float) 1.333333  certified R >= 4/3  => agent-1 share <= 3/7
+    B, x free: max R (float) 1.0  certified R <= 1  => agent-1 share >= 1/2
+    gap certified: 4/3 > 1
+(3) A strict CE at share 9/20, prices ['1/11', '1/11', '4/11', '4/11', '5/11', '5/11']  x price 4/11
+(3) B strict CE at share 9/20, prices ['20/77', '20/77', '20/77', '20/77', '37/77', '23/77']  x price 20/77

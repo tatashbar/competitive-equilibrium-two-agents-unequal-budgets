@@ -1,0 +1,6 @@
+$ python orders.py 5
+5 hyperplanes 90 regions 516
+
+real	4m34.024s
+user	0m0.061s
+sys	0m0.093s

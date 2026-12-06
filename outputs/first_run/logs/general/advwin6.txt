@@ -1,0 +1,5 @@
+/mnt/attach/project-files/open-problems/ce-generic-budgets/general/advwin.py:17: RuntimeWarning: divide by zero encountered in scalar divide
+  mab = np.log(IA[1] / IB[0]) if IA and IB and IA[0] <= lo + 1e-9 and IB[1] >= hi - 1e-9 else -np.inf
+/mnt/attach/project-files/open-problems/ce-generic-budgets/general/advwin.py:17: RuntimeWarning: invalid value encountered in log
+  mab = np.log(IA[1] / IB[0]) if IA and IB and IA[0] <= lo + 1e-9 and IB[1] >= hi - 1e-9 else -np.inf
+m=6: annealing runs 109, markets tested 16859, smallest margin 0.1054 (positive = A or B covers every window)

@@ -1,0 +1,12 @@
+$ python switch_keys.py
+0 2743 3
+100 15930 248
+200 20621 483
+300 23052 719
+400 23706 994
+500 25912 1272
+consecutive pairs 317805340 distinct (F, S, S', G) 25912 1313
+
+real	21m55.176s
+user	0m0.139s
+sys	0m0.030s

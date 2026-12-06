@@ -1,0 +1,128 @@
+$ python trace_numbers.py ../outputs/first_run/logs
+exact cover: markets  exact* 460  exactB* 10000  exactC* 7020
+exact cover: failures 1
+    exact6.txt [{'markets': 300, 'windows': 90, 'window_certified': 90, 'points_checked': 52, 'failures': 0}]
+    exact7.txt [{'markets': 120, 'windows': 23, 'window_certified': 23, 'points_checked': 7, 'failures': 0}]
+    exact8.txt [{'markets': 40, 'windows': 4, 'window_certified': 4, 'points_checked': 0, 'failures': 0}]
+    exactB10.txt [{'markets': 100, 'windows': 16, 'window_certified': 16, 'points_checked': 4, 'failures': 0}]
+    exactB6.txt [{'markets': 5000, 'windows': 1672, 'window_certified': 1672, 'points_checked': 644, 'failures': 0}]
+    exactB7.txt [{'markets': 3000, 'windows': 860, 'window_certified': 859, 'points_checked': 211, 'failures': 1}]
+    exactB8.txt [{'markets': 1500, 'windows': 346, 'window_certified': 346, 'points_checked': 79, 'failures': 0}]
+    exactB9.txt [{'markets': 400, 'windows': 85, 'window_certified': 85, 'points_checked': 14, 'failures': 0}]
+    exactC10.txt [{'markets': 120, 'windows': 21, 'window_one_split': 21, 'points_checked': 4, 'failures': 0}]
+    exactC6.txt [{'markets': 5000, 'windows': 1672, 'window_one_split': 1672, 'points_checked': 523, 'failures': 0}]
+    exactC8.txt [{'markets': 1500, 'windows': 346, 'window_one_split': 346, 'points_checked': 71, 'failures': 0}]
+    exactC9.txt [{'markets': 400, 'windows': 85, 'window_one_split': 85, 'points_checked': 13, 'failures': 0}]
+exact switching: pairs 120752  exact_ok 120752  lp_infeasible 0  rational_fail 0
+    exsw10.txt [{'markets': 100, 'pairs': 4195, 'exact_ok': 4195, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw11.txt [{'markets': 30, 'pairs': 1677, 'exact_ok': 1677, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw12.txt [{'markets': 10, 'pairs': 636, 'exact_ok': 636, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw6.txt [{'markets': 3000, 'pairs': 44571, 'exact_ok': 44571, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw7.txt [{'markets': 2000, 'pairs': 39822, 'exact_ok': 39822, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw8.txt [{'markets': 800, 'pairs': 20154, 'exact_ok': 20154, 'lp_infeasible': 0, 'rational_fail': 0}]
+    exsw9.txt [{'markets': 300, 'pairs': 9697, 'exact_ok': 9697, 'lp_infeasible': 0, 'rational_fail': 0}]
+    advwin6.txt markets tested 16859, smallest margin 0.1054
+    advwin7.txt markets tested 16271, smallest margin 0.04879
+    advwin8.txt markets tested 13397, smallest margin 0.04879
+annealing on window width: markets 46527
+    sq2_4.txt | done 4 restarts 30 best 0.0
+    sq2_5.txt | done 5 restarts 20 best 0.0
+    sq2_6.txt | done 6 restarts 13 best 0.0
+    sq2_7.txt | done 7 restarts 8 best 0.0
+    sq3_4.txt | done 4 restarts 29 best 0.06666666666666665
+    sq3_5.txt | done 5 restarts 19 best 0.04166666666666663
+    sq3_6.txt | done 6 restarts 14 best 0.055555555555555525
+    sq3_7.txt | done 7 restarts 9 best 0.045454545454545414
+    sq3_8.txt | restart 1: min overlap 0.038462 at (np.float64(0.5384615384615384), np.float64(0.5))
+    sq4_4.txt | done 4 best -5.551115123125783e-17
+    sq4_5.txt | done 5 best -5.551115123125783e-17
+    sq4_6.txt | done 6 best 0.0
+    sq4_7.txt | done 7 best 0.0
+    squeeze5.txt | done 5 restarts 39 best 0.0
+    squeeze6.txt | done 6 restarts 24 best 0.0
+    squeeze7.txt | done 7 restarts 17 best 0.0
+    squeeze5.txt | done 5 restarts 39 best 0.0
+    squeeze6.txt | done 6 restarts 24 best 0.0
+    squeeze7.txt | done 7 restarts 17 best 0.0
+    tri_6.txt | done 6 3149 best neighbour overlap 0.0
+    tri_7.txt | done 7 2147 best neighbour overlap 0.0
+    tri_8.txt | done 8 1363 best neighbour overlap 0.02941176470588236
+    movehunt_7.txt | done m 7 restarts 44 min -2.220446049250313e-16
+    movehunt_8.txt | done m 8 restarts 28 min -2.220446049250313e-16
+    movehunt_9.txt | done m 9 restarts 21 min -1.1102230246251565e-16
+    span4_8.txt | m 8 pairs 1305 restricted overlap fails 0 []
+    span4_9.txt | m 9 pairs 1730 restricted overlap fails 0 []
+    hunt10.txt | done m=10: restarts 248, lp checks 115, best cheap log-gap 0.556
+    hunt6.txt | done m=6: restarts 1124, lp checks 728, best cheap log-gap 0.687
+    hunt7.txt | done m=7: restarts 803, lp checks 507, best cheap log-gap 0.643
+    hunt8.txt | done m=8: restarts 562, lp checks 337, best cheap log-gap 0.672
+    xfreehunt_6.txt | COUNTER [0.10061757629606646, 0.06948725041554668, 0.20313081795618518, 0.14911418867224407, 0.19177739289099238, 0.2858727737689653] [0.16620075550739027, 0.1443300403739907, 0.0967475412812779, 0.14
+    xfreehunt_7.txt | 3s min 0.00000 ([0, 1, 0, 0, 1, 0, 1], 2, np.float64(0.5), np.float64(0.5))
+    xfreehunt_8.txt | 113s min -0.00000 ([0, 0, 1, 1, 0, 1, 0, 1], 1, np.float64(0.5714), np.float64(0.5714))
+    xfreehunt_9.txt | 70s min -0.00000 ([0, 0, 1, 1, 1, 1, 0, 1, 0], 0, np.float64(0.6667), np.float64(0.6667))
+    counting8.txt | m 8 {'moves': 2617, 'value fail': 1, 'counting rescues': 1}
+    counting_cl_8.txt | m 8 {'moves': 3535, 'value fail': 8, 'counting rescues': np.int64(8)}
+    counting_cl_9.txt | m 9 {'moves': 4683, 'value fail': 4, 'counting rescues': np.int64(4)}
+joint / jointfam / boundary:
+    joint8.txt [{'pairs': 1415, 'joint': 1415, 'nojoint': 0}]
+    joint9.txt [{'pairs': 702, 'joint': 702, 'nojoint': 0}]
+    jf_5.txt [{'moves': 1121, 'full': 1121, 'G1': 1121, 'G2': 1121, 'G12': 1121}]
+    jf_6.txt [{'moves': 1819, 'full': 1819, 'G1': 1819, 'G2': 1819, 'G12': 1819}]
+    jf_7.txt [{'moves': 2820, 'full': 2820, 'G1': 2820, 'G2': 2820, 'G12': 2820}]
+    bt_6_0.99.txt [{'pairs': 342, 'shared': 342, 'full': 342, 'G1': 342, 'G2': 342, 'S0': 342, 'T0': 342, 'Sx': 342, 'Tx': 342}]
+    bt_6_0.999.txt [{'pairs': 342, 'shared': 342, 'full': 342, 'G1': 342, 'G2': 342, 'S0': 342, 'T0': 342, 'Sx': 342, 'Tx': 342}]
+    bt_7_0.99.txt [{'pairs': 361, 'shared': 361, 'full': 361, 'G1': 361, 'G2': 361, 'S0': 361, 'T0': 361, 'Sx': 361, 'Tx': 361}]
+    bt_7_0.999.txt [{'pairs': 361, 'shared': 361, 'full': 361, 'G1': 361, 'G2': 361, 'S0': 361, 'T0': 361, 'Sx': 361, 'Tx': 361}]
+    bt_8_0.99.txt [{'pairs': 372, 'shared': 372, 'full': 372, 'G1': 372, 'G2': 372, 'S0': 372, 'T0': 372, 'Sx': 372, 'Tx': 372}]
+    bt_8_0.999.txt [{'pairs': 372, 'shared': 372, 'full': 372, 'G1': 372, 'G2': 372, 'S0': 372, 'T0': 372, 'Sx': 372, 'Tx': 372}]
+jf moves total 5760  bt pairs total 2150  joint pairs total 2117
+    dhunt_5.txt DFAIL lines 35 | done 5 -0.07302283830129674
+    dhunt_6.txt DFAIL lines 41 | done 6 -0.05879551325443744
+    dhunt_7.txt DFAIL lines 20 | done 7 -0.036498393752661284
+    dhunt_8.txt DFAIL lines 11 | done 8 -0.02145919326769996
+dhunt DFAIL lines total 107
+    gh_G1_5.txt | 6s min -0.000000 ([0, 2, 3], 1)
+    gh_G1_6.txt | 1s min -0.000000 ([1, 3, 4], 2)
+    gh_G1_7.txt | 0s min -0.000000 ([0, 1, 3, 4, 6], 2)
+    gh_G2_5.txt | 29s min -0.000000 ([2], 1)
+    gh_G2_6.txt | 0s min -0.000000 ([4], 2)
+    gh_G2_7.txt | 0s min -0.000000 ([1], 0)
+    gh_S0_5.txt | 0s min -0.000000 ([4], 2)
+    gh_S0_6.txt | 0s min -0.000000 ([5], 2)
+    gh_S0_7.txt | 0s min -0.000000 ([1], 0)
+    gh_T0_5.txt | 0s min -0.000000 ([4], 2)
+    gh_T0_6.txt | 0s min -0.000000 ([5], 2)
+    gh_T0_7.txt | 0s min -0.000000 ([1], 0)
+    gh2_G1_5.txt | done G1 5 0.028571428571428525
+    gh2_G1_6.txt | done G1 6 0.016666666666666607
+    gh2_G1_7.txt | done G1 7 0.029411764705882304
+    gh2_G2_5.txt | done G2 5 0.028571428571428525
+    gh2_G2_6.txt | done G2 6 0.02857142857142847
+    gh2_G2_7.txt | done G2 7 0.02941176470588236
+    gh2_S0_5.txt | done S0 5 0.0
+    gh2_S0_6.txt | done S0 6 0.0
+    gh2_S0_7.txt | done S0 7 0.0
+    gh2_T0_5.txt | done T0 5 -5.551115123125783e-17
+    gh2_T0_6.txt | done T0 6 -5.551115123125783e-17
+    gh2_T0_7.txt | done T0 7 0.0
+    gh2_full_5.txt | done full 5 0.02857142857142847
+    gh2_full_6.txt | done full 6 0.02857142857142847
+    gh2_full_7.txt | done full 7 0.024999999999999967
+    gh3_G1_8.txt | done G1 8 0.0
+    gh3_G1_9.txt | done G1 9 0.033333333333333326
+    gh3_G2_8.txt | done G2 8 0.015873015873015817
+    gh3_G2_9.txt | done G2 9 0.011111111111111183
+    ex5.txt | distinct interval endpoints 21 [np.float64(0.0), np.float64(0.2), np.float64(0.25), np.float64(0.333333), np.float64(0.4), np.float64(0.5), np.float64(0.6), np.float64(0.666667), np.float64(0.75), np.
+    spot6.txt | m=6, 150 random pairs, ratios tested 26; failures by ratio: {'1': 33}
+    spot7.txt | m=7, 50 random pairs, ratios tested 37; failures by ratio: {'1': 12}
+    spot8.txt | m=8, 15 random pairs, ratios tested 45; failures by ratio: {'1': 3}
+    sweep5.txt |   1: 415080
+    switch_px0_5.txt | switching budgets r used: ['0', '1/3', '1/2', '2/3', '1', '3/2', '2', '3']
+    switch_solve5.txt | switching budgets r used: ['0', '1/3', '2/5', '3/7', '4/9', '1/2', '5/9', '4/7', '3/5', '5/8', '2/3', '5/7', '3/4', '7/9', '4/5', '5/6', '6/7', '7/8', '8/9', '1', '7/6', '6/5', '5/4', '4/3', '7/5', '3
+    adv5.txt | restart 340 final F=0.2 best=0 t=1502
+    adv6.txt | restart 214 final F=0.1667 best=0 t=1504
+    adv7.txt | restart 129 final F=0.1429 best=0 t=1509
+    s5.txt | m=5: 4000 instances, 0 with a budget gap, 293s
+    s6.txt | m=6: 1500 instances, 0 with a budget gap, 215s
+    s7.txt | m=7: 600 instances, 0 with a budget gap, 179s
+    s8.txt | m=8: 250 instances, 0 with a budget gap, 176s

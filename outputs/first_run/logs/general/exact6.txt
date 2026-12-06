@@ -1,0 +1,1 @@
+m=6: {'markets': 300, 'windows': 90, 'window_certified': 90, 'points_checked': 52, 'failures': 0}, 5s

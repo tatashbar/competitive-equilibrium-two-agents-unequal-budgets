@@ -1,0 +1,4 @@
+restart 1: min overlap 0.142856 at (np.float64(0.999999000001), np.float64(0.8571428571428571))
+restart 3: min overlap 0.055556 at (np.float64(0.5), np.float64(0.4444444444444445))
+restart 9: min overlap 0.000000 at (np.float64(0.5), np.float64(0.5))
+done 6 restarts 13 best 0.0

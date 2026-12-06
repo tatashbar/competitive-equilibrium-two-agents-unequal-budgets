@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\emergencystretch=2em
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Competitive equilibrium with unequal budgets for two agents with additive values: proved cases, counterexamples and an overlap conjecture}}
+
+\title{Competitive equilibrium with unequal budgets\\ for two agents with additive values:\\
+proved cases, counterexamples and an overlap conjecture}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Two agents with strictly additive values divide a set of indivisible goods, each spending an artificial budget. Whether a competitive equilibrium exists for almost every budget ratio is an open question in the literature on competitive equilibrium with generic budgets. We reduce the question to a statement about pairs of neighbouring Pareto optimal allocations: their sets of supporting budget ratios must overlap. We prove the overlap in several structural cases, including pairs that straddle equal budgets and a new bundle that is a single good, we show that any gap would need a lopsided certificate, and we prove a computer-assisted theorem: with at most five goods an equilibrium exists at every budget ratio except equal budgets. We also give counterexamples to six natural shortcuts, five of them exact and rational, including a single shared price for both neighbours and explicit value or counting prices. The overlap itself held in every exact and adversarial test we ran, up to twelve goods. We state it as a conjecture and give a duality form that any proof must defeat.
+\end{abstract}
+
+\noindent\textbf{Keywords:} competitive equilibrium; indivisible goods; Fisher market; generic budgets; fair division.
+
+\noindent\textbf{JEL codes:} C62, D51, D63.
+
+\section{Introduction}
+
+Competitive equilibrium from equal incomes \cite{Varian1974} is a classical route to fair and efficient allocation. With indivisible goods it can fail: two agents who want the same single good cannot both be satisfied when their budgets are equal. Budish \cite{Budish2011} answers with an approximate version. A line of work started by Babaioff, Nisan and Talgam-Cohen \cite{BNT2021} asks instead whether a slight perturbation of the budgets restores exact existence. They show that for two agents with additive preferences an equilibrium exists at all budgets that are close enough to equal but not equal, and, when the two agents have identical preferences, at every generic pair of budgets. They also prove that every Pareto optimal allocation is an equilibrium for some budgets and prices. Two agents with different additive preferences and arbitrary unequal budgets are left open there. In a companion paper the same authors call removing such conditions, and going beyond additive preferences, the central open question in this line of work \cite{BNT2019}. That paper also shows that generic budgets suffice for two agents with any monotone preferences over at most four goods, but not over five, so additivity matters from five goods on. Segal-Halevi \cite{SegalHalevi2020} proves existence for almost all incomes for two agents with three or four goods and any monotone preferences and for three additive agents with four goods, shows that existence can fail on a set of incomes of positive measure for four or more additive agents, and lists two additive agents with five or more goods as open.
+
+This paper collects what we can prove about that two-agent additive case and what we have learned about where simple proof strategies fail. The contribution has four parts.
+
+\begin{enumerate}
+\item \textbf{A reduction.} Every Pareto optimal allocation is supported by an interval of budget ratios. The interval is nonempty by the second welfare theorem of \cite{BNT2021}. An equilibrium exists at all but finitely many ratios as soon as the intervals of consecutive allocations on the Pareto frontier overlap (Theorem~\ref{thm:reduction}). We call this the overlap conjecture (Conjecture~\ref{conj:overlap}).
+\item \textbf{Proved cases.} The overlap holds whenever the two neighbours straddle equal budgets (Theorem~\ref{thm:half}), whenever agent~1's new bundle is a single good (Theorem~\ref{thm:single}) and its mirror, whenever a single good carries a large share of the value (Proposition~\ref{prop:heavy}), and whenever either blocking certificate is balanced (Proposition~\ref{prop:nogap}). If agent~1 only gains goods, exactly one good moves (Lemma~\ref{lem:onegood}), and each neighbour then clears at an explicit share with the moved good priced at zero (Theorem~\ref{thm:free}).
+\item \textbf{Five goods.} A complete enumeration of strict additive preference pairs over five goods, with exact rational certificates, shows that an equilibrium exists at every budget ratio other than one (Theorem~\ref{thm:five}). Five goods is the first case listed as open in \cite{SegalHalevi2020}. For three and four goods existence at almost all ratios was known, even for monotone preferences \cite{BNT2019,SegalHalevi2020}; for four goods the computation adds that the only exceptional ratio is one.
+\item \textbf{Counterexamples and evidence.} Six natural stronger statements are false (Section~\ref{sec:counter}). Five are refuted by exact certificates: a single price shared by the two neighbours, a four-parameter value-based price family, a packing lemma, the moved good priced at zero in both, and value-based or counting prices. The sixth is a group of three numerical refutations. Two weaker examples of this kind are already in \cite{BNT2021}. Yet the overlap itself held in every market we tested, including targeted adversarial searches up to ten goods and exact checks up to twelve (Section~\ref{sec:evidence}).
+\end{enumerate}
+
+The counterexamples matter for anyone attacking the problem: each closes off an attractive route that holds in nearly all random instances. Section~\ref{sec:dual} records the linear-programming dual of a failure and a further conjecture (half-shared prices) that survives our tests but is already tight at eight goods.
+
+\section{Model and the reduction}\label{sec:model}
+
+\paragraph{Goods, values and budgets.} There is a finite set $M$ of $m$ indivisible goods and two agents. Agent $i$ has an additive value $v_i(X)=\sum_{g\in X}v_i(g)$ with $v_i(g)>0$, normalised so that $v_i(M)=1$. Values are \emph{generic}: $v_i(X)\neq v_i(Y)$ whenever $X\neq Y$, so each agent has a strict order over bundles. A \emph{split} $(S,T)$ gives $S$ to agent~1 and $T=M\setminus S$ to agent~2. Agent~1 has budget $r>0$ and agent~2 has budget $1$; we also use agent~1's \emph{share} $b=r/(1+r)\in(0,1)$.
+
+\begin{definition}
+A price vector $p\in\mathbb{R}^M_{+}$ and a split $(S,T)$ form a \emph{competitive equilibrium} (CE) at ratio $r$ if $p(S)\le r$, $p(T)\le 1$, every bundle $X$ with $v_1(X)>v_1(S)$ has $p(X)>r$, and every bundle $Y$ with $v_2(Y)>v_2(T)$ has $p(Y)>1$. Replacing the last two strict inequalities by weak ones defines a \emph{weak} CE.
+\end{definition}
+
+For a split $A=(S,T)$ write $a=v_1(S)$ and $s=v_2(S)$, so agent~2's value is $c=1-s$. Write $I(A)$ for the set of ratios $r$ at which $A$ is a CE for some price, and $I^w(A)$ for the corresponding weak set.
+
+\begin{lemma}\label{lem:interval}
+$I(A)$ is convex. If it is nonempty, $I^w(A)$ is its closure in $[0,\infty]$.
+\end{lemma}
+\begin{proof}
+All conditions are linear in the pair $(p,r)$, so a convex combination of two solutions is a solution. If $(p,r)$ is weak and $(p',r')$ is strict, then $\lambda(p,r)+(1-\lambda)(p',r')$ is strict for $\lambda<1$, so $r$ is a limit of strict ratios; the weak set is closed because it is the projection of a closed polyhedron.
+\end{proof}
+
+The next proposition is the second welfare theorem of Babaioff, Nisan and Talgam-Cohen \cite{BNT2021} for two additive agents, with their combination prices. We include the short proof because the same argument is used again below.
+
+\begin{proposition}[value prices; \cite{BNT2021}]\label{prop:value}
+Let $A=(S,T)$ be Pareto optimal. For every $\lambda\in[0,1]$ the price $p=\lambda v_1+(1-\lambda)v_2$ supports $A$ as a CE with budgets $p(S)$ and $p(T)$. Hence, if both bundles are nonempty, $A$ is a CE at every share between $a$ and $s$.
+\end{proposition}
+\begin{proof}
+If $v_1(X)>a$, Pareto optimality forbids $v_2(M\setminus X)\ge c$, so $v_2(X)>s$ and $p(X)>\lambda a+(1-\lambda)s=p(S)$. If $v_2(Y)>c$, then likewise $v_1(Y)>1-a$ and $p(Y)>p(T)$. Agent~1's share is $p(S)/p(M)=\lambda a+(1-\lambda)s$. If both bundles are nonempty, then $p(S)>0$ and $p(T)>0$, so the share corresponds to a ratio $r=p(S)/p(T)\in(0,\infty)$.
+\end{proof}
+
+Order the Pareto optimal splits $A_0,\dots,A_K$ by agent~1's value. Then $A_0=(\emptyset,M)$ and $A_K=(M,\emptyset)$, and along the list agent~1's value increases while agent~2's decreases. Two splits are \emph{consecutive} if they are adjacent in this list.
+
+\begin{lemma}\label{lem:ends}
+$(0,1/m)\subseteq I(A_0)$ and $(m,\infty)\subseteq I(A_K)$.
+\end{lemma}
+\begin{proof}
+For $r<1/m$, price every good at $1/m$: agent~1 can afford no good and agent~2 can afford $M$. For $r>m$, price every good at $r/m>1$: agent~1 can afford $M$ and agent~2 can afford no good.
+\end{proof}
+
+\begin{theorem}[reduction]\label{thm:reduction}
+Suppose the closures of $I(A_k)$ and $I(A_{k+1})$ intersect for every $k$. Then a CE exists at every ratio $r>0$ outside a finite set.
+\end{theorem}
+\begin{proof}
+Each $I(A_k)$ is a nonempty interval (Lemma~\ref{lem:interval}, Proposition~\ref{prop:value} for $0<k<K$ and Lemma~\ref{lem:ends} for the two end splits). The closures form a chain of intervals in which neighbours meet, the first contains $0$ and the last is unbounded, so their union is $[0,\infty]$. A ratio $r>0$ outside $\bigcup_k I(A_k)$ is therefore an endpoint of some interval, and there are at most $2(K+1)$ endpoints.
+\end{proof}
+
+\begin{conjecture}[overlap]\label{conj:overlap}
+For any two consecutive Pareto optimal splits $A$ and $B$, the closures of $I(A)$ and $I(B)$ intersect.
+\end{conjecture}
+
+In every market we examined, the only ratio without an equilibrium was $r=1$, and neighbours that only touch do so at share exactly $1/2$. This suggests the sharper statement:
+
+\begin{conjecture}\label{conj:strong}
+For two agents with generic additive values, a CE exists at every budget ratio $r\neq 1$.
+\end{conjecture}
+
+Equal budgets must be excluded: with a single good, whoever does not get it can afford it.
+
+Consecutive Pareto optimal allocations already appear in \cite{BNT2021}, whose random computer search with four to eight goods tested budgets that cross between two of them and reports no additive instance without an equilibrium. The reduction isolates the one statement that remains to be proved.
+
+\section{Structure of consecutive splits}\label{sec:structure}
+
+From now on $A=(S,T)$ and $B=(S',T')$ are consecutive Pareto optimal splits with $a=v_1(S)<a'=v_1(S')$ and $s=v_2(S)<s'=v_2(S')$, so $c'=1-s'<c=1-s$. In share units, write $\mathrm{hi}_A$ for the largest share at which $A$ is a weak CE and $\mathrm{lo}_B$ for the smallest share at which $B$ is one. The overlap conjecture says $\mathrm{lo}_B\le \mathrm{hi}_A$.
+
+\begin{lemma}[frontier facts]\label{lem:frontier}
+(K1) If $v_2(Z)<s'$ then $v_1(Z)\le a$. (K2) If $v_1(X)>a$ then $v_2(X)\ge s'$. (K3) Every bundle agent~1 prefers to $S$ meets every bundle agent~2 prefers to $T'$.
+\end{lemma}
+\begin{proof}
+(K1) The split $(Z,M\setminus Z)$ gives agent~2 more than $c'$. If $v_1(Z)>a$, a Pareto optimal split weakly dominating it would give agent~1 more than $a$ and agent~2 more than $c'$. But the Pareto optimal splits with agent~1's value above $a$ are $B$ and its successors, and all give agent~2 at most $c'$. (K2) is the contrapositive of (K1). (K3) If $v_1(X)>a$, $v_2(Y)>c'$ and $X\cap Y=\emptyset$, then $v_2(M\setminus X)\ge v_2(Y)>c'$, so $v_2(X)<s'$, contradicting (K2).
+\end{proof}
+
+\begin{proposition}[explicit shares]\label{prop:points}
+$A$ is a weak CE at shares $a$, $s$ and $\beta^*=s'/(1+s'-s)$; $B$ is a weak CE at shares $a'$, $s'$ and $\alpha^*=a'/(1+a'-a)$. Hence the conjecture holds whenever $\max(a,s,\beta^*)\ge\min(a',s',\alpha^*)$.
+\end{proposition}
+\begin{proof}
+The shares $a,s,a',s'$ come from Proposition~\ref{prop:value} (its proof gives a weak CE also when a bundle is empty, with share $0$ or $1$). For $\beta^*$, price each good of $T$ at its value $v_2$ and each good of $S$ at $s'/s$ times its value $v_2$ (if $S$ is empty there is nothing to scale), and take budgets $s'$ and $c$. Then $p(S)\le s'$ and $p(T)=c$. A bundle $X$ with $v_1(X)>a$ has $v_2(X)\ge s'$ by (K2), and $p(X)\ge v_2(X)\ge s'$ because $s'/s\ge 1$. A bundle $Y$ with $v_2(Y)>c$ has $p(Y)\ge v_2(Y)>c$. The share is $s'/(s'+c)=\beta^*$. For $\alpha^*$, price each good of $S'$ at its value $v_1$ and each good of $T'$ at $(1-a)/(1-a')$ times its value $v_1$ (nothing to scale if $T'$ is empty), and take budgets $a'$ and $1-a$. Then $p(S')=a'$ and $p(T')\le 1-a$. A bundle $X$ with $v_1(X)>a'$ has $p(X)\ge v_1(X)>a'$. A bundle $Y$ with $v_2(Y)>c'$ has a complement $Z$ with $v_2(Z)<s'$, so $v_1(Z)\le a$ by (K1) and $p(Y)\ge v_1(Y)\ge 1-a$. The share is $a'/(a'+1-a)=\alpha^*$.
+\end{proof}
+
+\begin{proposition}[packing bound]\label{prop:packing}
+If agent~1 prefers each of $j$ bundles to $S$, agent~2 prefers each of $l$ bundles to $T$, and all $j+l$ bundles are pairwise disjoint, then every share $b$ at which $A$ is a weak CE satisfies $jb+l(1-b)\le 1$.
+\end{proposition}
+\begin{proof}
+With budgets $b$ and $1-b$, total spending gives $p(M)\le 1$, each of the $j$ bundles costs at least $b$ and each of the $l$ bundles at least $1-b$.
+\end{proof}
+
+In random markets with five and six goods, integral packings of this kind give the exact end of the interval in about 73 to 77\% of the cases (floating point, \texttt{packing.py}); the other ends need fractional certificates. Pure packings cannot open a gap. If $A$ is capped by $j$ disjoint agent-1 bundles, then $ja<1$, so $a<1/j$. If $B$ is floored by $l$ disjoint agent-2 bundles, then each of them has $v_1\ge 1-a$ by (K1) applied to its complement, so $l(1-a)\le 1$ and $a\ge 1-1/l$. The two facts together need $1/j+1/l>1$, which is impossible with $j,l\ge 2$; and with $j=1$ or $l=1$ the packing gives no bound.
+
+\begin{lemma}[one-good moves]\label{lem:onegood}
+If $S\subset S'$, then $S'=S\cup\{x\}$ for exactly one good $x$.
+\end{lemma}
+\begin{proof}
+If $S'\setminus S$ had two goods, take one of them, $x$. The split $(S\cup\{x\},M\setminus(S\cup\{x\}))$ gives agent~1 strictly between $a$ and $a'$ and agent~2 strictly more than $c'$, contradicting (K1) applied to $Z=S\cup\{x\}$.
+\end{proof}
+
+\section{Proved cases of the overlap conjecture}\label{sec:proved}
+
+\begin{theorem}[neighbours that straddle equal budgets]\label{thm:half}
+If $a<1/2<s'$, then $A$ and $B$ are both weak CE at equal budgets. In particular, this holds when agent~1 trades bundles with agent~2 ($S'=T$).
+\end{theorem}
+\begin{proof}
+First, every $X$ with $v_1(X)>a$ has $v_1(X)\ge 1-a$. Otherwise $v_1(M\setminus X)>a$, while agent~2's value in the split $(M\setminus X,X)$ is $v_2(X)\ge s'>1/2>c'$ by (K2), contradicting the frontier. Price $A$ at $v_1/(2a)$ on $S$ and $v_1/(2(1-a))$ on $T$, with budgets $1/2$ each. Since $1/(2a)>1/(2(1-a))$, any such $X$ costs at least $v_1(X)/(2(1-a))\ge 1/2$. Any $Y$ with $v_2(Y)>c$ has $v_1(Y)>1-a$ by Pareto optimality, so it costs more than $1/2$. Symmetrically, every $Y$ with $v_2(Y)>c'$ has $v_2(Y)\ge s'$: otherwise (K1) gives $v_1(Y)\le a<1/2$ and the split $(M\setminus Y,Y)$ beats the frontier. Price $B$ at $v_2/(2s')$ on $S'$ and $v_2/(2c')$ on $T'$; the same argument applies. For a trade, $a'=1-a$ and $s'=1-s$, so $a<a'$ and $s<s'$ give $a<1/2<s'$.
+\end{proof}
+
+For budgets close to equal but not equal, existence for two additive agents is the main theorem of \cite{BNT2021}. Theorem~\ref{thm:half} is a statement about equal budgets themselves: two neighbours that straddle equal budgets are both weak equilibria there, so their intervals meet.
+
+\begin{theorem}[a single new good]\label{thm:single}
+Suppose $B=(\{e\},M\setminus\{e\})$, $e\notin S$ and $a>0$. Let $\gamma^*=a/(1+a-a')$. The single price $p_e=\gamma^*$ and $p_g=\gamma^* v_1(g)/a$ for $g\neq e$ supports both $A$ and $B$ as weak CE at share $\gamma^*$.
+\end{theorem}
+\begin{proof}
+$p(M)=\gamma^*(1-a')/a+\gamma^*=1$, $p(S)=p(\{e\})=\gamma^*$, so both splits spend exactly. A bundle $X$ with $v_1(X)>a$ costs at least $p_e=\gamma^*$ if it contains $e$, and $\gamma^* v_1(X)/a>\gamma^*$ otherwise. If agent~2 prefers $Y$ to $T$ or to $T'$, its complement $W$ has $v_2(W)<s'=v_2(e)$, so $e\notin W$ and $v_1(W)\le a$ by (K1). Then $p(W)\le\gamma^*$ and $p(Y)\ge 1-\gamma^*$.
+\end{proof}
+
+By the symmetric argument, if agent~2's bundle in $A$ is a single good $f\notin T'$, the price $q_f=\beta$ and $q_g=\beta v_2(g)/c'$ for $g\neq f$, with $\beta=c'/(1+c'-c)$, supports both splits with agent~2's share $\beta$.
+
+\begin{proposition}[a heavy good]\label{prop:heavy}
+If some good $g\in T'$ has $v_2(g)\ge s'$, then $B$ is a weak CE at $r=0$, so the overlap holds. If some good $f\in S$ has $v_1(f)\ge 1-a$, then $A$ is a weak CE as $r\to\infty$.
+\end{proposition}
+\begin{proof}
+For the first claim, price $g$ at $1$ and every other good at $0$. Agent~1, with budget $0$, holds a free bundle. Any $Y$ that agent~2 prefers to $T'$ has a complement of $v_2$-value below $s'\le v_2(g)$, so $g\in Y$ and $Y$ costs $1$. $B$ has a strict CE somewhere (Proposition~\ref{prop:value}), so its closed interval is $[0,\mathrm{hi}_B]$ with $\mathrm{hi}_B\ge a'>a$, and $A$ is a CE at share $a$. The second claim is the mirror image.
+\end{proof}
+
+\begin{proposition}[balanced certificates close the gap]\label{prop:nogap}
+Suppose $\mathrm{hi}_A<b<\mathrm{lo}_B$. By Farkas' lemma there are weights $\alpha_X\ge 0$ on bundles agent~1 prefers to $S$, $\beta_Y\ge 0$ on bundles agent~2 prefers to $T$, and $\sigma,\tau\ge 0$ with
+\[\textstyle\sum_X\alpha_X\mathbf{1}_X+\sum_Y\beta_Y\mathbf{1}_Y\le\sigma\mathbf{1}_S+\tau\mathbf{1}_T,\qquad g(b):=(\bar\alpha-\sigma)b+(\bar\beta-\tau)(1-b)>0,\]
+where $\bar\alpha$ and $\bar\beta$ are the total weights. Every such certificate is lopsided: $\tau>\sigma+\bar\beta$. Symmetrically, every certificate blocking $B$ at $b$ has $\sigma'>\tau'+\bar\alpha'$.
+\end{proposition}
+\begin{proof}
+Applying the inequality to a weak CE price of $A$ at share $\mathrm{hi}_A$ gives $g(\mathrm{hi}_A)\le 0$, so $g$ is increasing. Weight the load inequality by $v_2$: bundles of the first kind have $v_2\ge s'$ by (K2) and bundles of the second kind have $v_2>c$. This gives $g(s')\le(s'-s)(\tau-\sigma-\bar\beta)$. If $\tau\le\sigma+\bar\beta$, then $g(s')\le 0<g(b)$, so $s'<b$. But $B$ is a CE at share $s'$, so $\mathrm{lo}_B\le s'<b$, a contradiction. The mirror case weights by $v_1$ and uses (K1).
+\end{proof}
+
+\begin{theorem}[the moved good priced at zero]\label{thm:free}
+Let $S'=S\cup\{x\}$ with $S$ nonempty, and let $w_1=v_1(x)$ and $w_2=v_2(x)$. Then $B$ is a weak CE at share $a/(1-w_1)$ with $q=v_1/a$ off $x$ and $q_x=0$. And $A$ is a weak CE at share $s/(1-w_2)$ with $p=v_2/s$ off $x$ and $p_x=0$.
+\end{theorem}
+\begin{proof}
+For $B$, use budgets $q(S')=1$ and $q(T')=(1-a')/a$. If $v_1(X)>a'$, then $q(X)\ge(v_1(X)-w_1)/a>1$. If agent~2 prefers $Y$ to $T'$, its complement $Z$ has $v_2(Z)<s'$, hence $v_1(Z)\le a$ by (K1) and $q(Z)\le 1$, so $q(Y)\ge q(T')$. For $A$, use budgets $p(S)=1$ and $p(T)=(1-s')/s$. If $v_1(X)>a$, then $v_2(X)\ge s'$ by (K2), so $p(X)\ge(s'-w_2)/s=1$. If $v_2(Y)>c$, its complement has $v_2<s$, so $p(Y)>p(T)$.
+\end{proof}
+
+Theorem~\ref{thm:free} gives each neighbour its own explicit share. It does not settle the overlap, because the two shares need not be ordered correctly (Section~\ref{sec:counter}).
+
+\begin{lemma}[counting prices]\label{lem:counting}
+Let $K\subseteq M$, $k_1=|S\cap K|$ and $k_2=|T\cap K|$. The price $\mathbf{1}_K$ supports $(S,T)$ as a weak CE at share $k_1/(k_1+k_2)$ if and only if every bundle agent~1 prefers to $S$ contains at least $k_1$ goods of $K$, and every bundle agent~2 prefers to $T$ contains at least $k_2$. Equivalently, $v_1(M\setminus K)+\mathrm{top}_{k_1-1}v_1(K)\le a$ and $v_2(M\setminus K)+\mathrm{top}_{k_2-1}v_2(K)\le c$, where $\mathrm{top}_k$ sums the $k$ largest values.
+\end{lemma}
+
+The proof is immediate. In a sample of 6,958 random one-good moves with four to seven goods, the explicit shares above certify the overlap in 6,635 and counting prices with these closed-form tests certify it in the other 323, in exact arithmetic (\texttt{counting\_exact.py}).
+
+\section{Five goods}\label{sec:five}
+
+\begin{lemma}[fewer goods]\label{lem:padding}
+Let $r>0$. If a CE exists at ratio $r$ for every pair of generic additive values on $m+1$ goods, then one exists at ratio $r$ for every pair of generic additive values on $m$ goods.
+\end{lemma}
+\begin{proof}
+Let $v_1,v_2$ be generic on $M$. Add a good $g^*$ with value $\varepsilon_i>0$ for agent $i$, where $\varepsilon_i$ is smaller than every difference between two distinct bundle values of agent~$i$. The enlarged values are generic: two bundles with the same part in $M$ differ in value by $\varepsilon_i$, and two bundles with different parts in $M$ differ in value because those parts differ by more than $\varepsilon_i$. (The normalisation $v_i(M)=1$ plays no role in the definition of a CE.) Let $p$ and $(S,T)$ be a CE of the enlarged market at ratio $r$, and put $S_0=S\setminus\{g^*\}$ and $T_0=T\setminus\{g^*\}$. Then $p(S_0)\le r$ and $p(T_0)\le 1$. If $X\subseteq M$ and $v_1(X)>v_1(S_0)$, then $v_1(X)>v_1(S_0)+\varepsilon_1\ge v_1(S)$, so $p(X)>r$. The same holds for agent~2. So the restriction of $p$ to $M$ and the split $(S_0,T_0)$ form a CE at ratio $r$.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{thm:five}
+Let $m\le 5$. For every pair of generic additive values on $m$ goods, a CE exists at every budget ratio $r\neq 1$.
+\end{theorem}
+
+By Lemma~\ref{lem:padding} it is enough to treat $m=5$. The case $m=4$ was computed in the same way and serves as a check.
+
+\paragraph{Method.} Whether a split is a CE at ratio $r$ depends only on the two agents' strict orders over bundles. For $m=5$ we enumerate all additive orders as the regions of the hyperplane arrangement $\{\sum_{g\in X}x_g=\sum_{g\in Y}x_g\}$ inside the sorted cone $x_1>\dots>x_5>0$, by breadth-first search over sign vectors with a linear-programming feasibility test (\texttt{orders.py}). This gives 516 sorted orders (14 for $m=4$). The search uses floating-point linear programs, so by itself it shows only that these orders exist. The orders found are pairwise different, which is checked exactly, and 516 and 14 are the known numbers of additive orders up to relabelling of the goods \cite{Maclagan1998}, so the list is complete. (From five goods on, not every order that respects set inclusion and cancellation is additive \cite{KPS1959}, which is why the feasibility test is needed.) Agent~1 ranges over the sorted orders, which is without loss of generality by relabelling goods, and agent~2 over all 61,920 labelled orders, for 31,950,720 pairs. The budget interval of a split depends only on its two upper sets, that is, on the set of bundles that agent~1 prefers to $S$ and the set that agent~2 prefers to $T$. This gives 91,050 distinct linear programs, which are solved in floating point. Each nonempty interval found (19,601 of them) is then certified exactly: its ends are rounded to rationals $L<H$, and rational weak CE prices at $L$ and at $H$ (or a recession ray when the interval is unbounded) and rational strict CE prices at an interior ratio are verified in exact arithmetic (\texttt{certify.py}). By Lemma~\ref{lem:interval} the split is then a CE at every ratio in the open interval $(L,H)$. All ends lie in $\{0\}\cup\{k/l:1\le k,l\le 5\}$. A sweep over all pairs that uses only the certified ends (\texttt{sweep\_strict.py}; \texttt{sweep.py} is its first version) then shows two things for every pair: the closed certified intervals of the 32 splits cover $[0,\infty)$, so that every ratio that is not an end lies inside an open certified interval; and every end $r>0$ other than $r=1$ lies strictly inside the certified interval of another split. This proves the theorem. An interval that the floating-point step missed or cut short could only remove coverage, so the conclusion does not rest on the floating-point step.
+
+At $r=1$ the computation finds no CE for 415,080 of the pairs, and for 468 of the 4,704 pairs with $m=4$. These two counts rest on the floating-point step and are not part of the theorem. An independent program, written from the definitions (\texttt{independent\_checks.py}), repeats the result for all pairs of orders with one to four goods, with the same count 468, and for 300 pairs of five-good orders drawn at random.
+
+A second exhaustive computation for $m=5$ checks the stronger statement that each pair of consecutive splits has a \emph{single} price that supports both as weak CE at a common ratio. It covers 317,805,340 consecutive pairs, which reduce to 25,912 distinct problems, all verified exactly, with common ratios $0$ or $k/l$ with $l\le 9$ (38 distinct values) (\texttt{switch\_keys.py}, \texttt{switch\_solve.py}). This stronger statement fails at nine goods (Section~\ref{sec:counter}).
+
+\section{Six shortcuts that fail}\label{sec:counter}
+
+Each statement below would imply the overlap conjecture, or a large part of it, and the first, second, fourth and fifth held in all or nearly all of the random instances we generated. The first five are refuted by exact certificates in markets with integer values. Goods are numbered from 0, as in the code. Two examples of this kind are already known: \cite{BNT2021} report a seven-good market in which no equilibrium has prices proportional to one agent's values, and an eight-good market, credited there to J.~Gordon and N.~Kalinin, in which none has combination prices, at the budgets considered there, although equilibria exist in both. Shortcut 2 below shows that a wider family of value-based prices fails as well.
+
+\paragraph{1. One shared price (nine goods).} The claim is that consecutive splits always have a single price and ratio supporting both. Take
+$v_1=(535600,422862,870019,794428,649217,2171,366685,432237,415893)$ and
+$v_2=(832729,632585,775100,373071,41501,816221,923667,632150,600542)$, with $S=\{2,3,4\}$ and $S'=S\cup\{8\}$. These splits are consecutive. A shared price $p$ at a common ratio would give $p(S')\le p(X)$ for every bundle $X$ that agent~1 prefers to $S$ and $p(T)\le p(Y)$ for every bundle $Y$ that agent~2 prefers to $T'$. A Farkas certificate uses four such bundles $X$ and five such bundles $Y$: the nine vectors $\mathbf{1}_{S'}-\mathbf{1}_X$ and $\mathbf{1}_T-\mathbf{1}_Y$, with integer weights at most 11, sum to the all-ones vector. Then $p(M)\le 0$, so no shared price exists. Yet $A$ is a CE for $r\in(1/6,6/5)$ and $B$ for $r\in(2/5,7/4)$, and both are strict CE at $r=1$ and at $r=1/2$ with different rational prices (\texttt{cert9.py}, \texttt{overlap9.py}).
+
+\paragraph{2. Four-number value prices (four goods).} The claim is that each split can be supported by a price of the form $xv_1+yv_2$ on $S$ and $zv_1+wv_2$ on $T$ with nonnegative coefficients. Take $v_1=(665,4746,4293,296)$, $v_2=(3286,3374,2880,460)$, $S=\{1,3\}$ and $S'=\{1,2\}$. At share $11/20$ both restricted programs are infeasible, with exact certificates. Yet both splits are weak CE there, with prices $(9/40,13/40,9/40,1/10)$ and $(9/20,11/20,0,0)$ (\texttt{famfail\_exact.py}).
+
+\paragraph{3. A packing lemma (eight weights).} Take eight items with weights $(12,3,27,9,38,22,38,31)$ and the threshold $136$. A packing is a vector $q\ge 0$ with $q(Z)\le 1$ for every set $Z$ of weight below $136$. A natural step in the case of a favourite good asked for a packing of the largest total $q(M)$ that also has $q(X)\ge 1$ for every set $X$ of weight at least $136$. It fails: the largest total is $7/5$, but every packing with $q(X)\ge 1$ for the set $X=\{1,2,4,6,7\}$, of weight $137$, has total at most $11/8$, by a rational dual (\texttt{packfail\_exact.py}). Nine-good markets built on these weights still have no gap (floating point, \texttt{packmarket.py}).
+
+\paragraph{4. The moved good priced at zero in both (six goods).} In a one-good move, the claim is that some share supports $A$ with $p_x=0$ and $B$ with $q_x=0$, as Theorem~\ref{thm:free} does separately. Take $v_1=(100618,69487,203131,149114,191777,285873)$, $v_2=(166201,144330,96748,143700,233887,215135)$, $S=\{2,5\}$ and $x=3$. With $x$ free, $A$ needs share at most $3/7$ and $B$ needs share at least $1/2$, by rational dual certificates. Without that restriction, both are strict CE at share $9/20$: $A$ with prices $(1,1,4,4,5,5)/11$ and $B$ with prices $(20,20,20,20,37,23)/77$ (\texttt{xfree\_refute\_exact.py}).
+
+\paragraph{5. Value or counting prices (six goods).} The claim is that for one-good moves the explicit shares of Proposition~\ref{prop:points} and Theorem~\ref{thm:free}, together with all counting shares of Lemma~\ref{lem:counting}, always overlap. Take $v_1=(64622,184289,161865,151412,64614,373198)$, $v_2=(70380,214698,117096,160514,75619,361692)$, $S=\{0,2,5\}$ and $x=4$. The largest certified share for $A$ is $119937/200000\approx 0.600$ and the smallest for $B$ is $664299/1064614\approx 0.624$. Yet both splits are strict CE at share $3/5$, with prices $(1/5,1/2,2/5,3/10,1/5,9/10)$ and $(1/6,3/5,2/7,2/5,1/6,6/7)$ (\texttt{dfail\_exact.py}). The saved logs of a targeted search (\texttt{dhunt.py}) record 107 such failures with five to eight goods. The two intervals overlap in every one (floating point).
+
+\paragraph{6. Three numerical refutations.} These are found by search in floating point and are not certified exactly. The numbers are those of the runs saved with the paper.
+\begin{itemize}
+\item Decoupled bounds of the form $\mathrm{hi}_A\ge\min(a',s',1/2)$ and $\mathrm{lo}_B\le\max(a,s,1/2)$ each fail in about 0.3\% of consecutive pairs with five goods and about 0.03\% with six (\texttt{c1.py}), so the overlap must use both splits jointly.
+\item The number of CE splits at a generic ratio is not always odd. At ratios other than one it ranges from 1 to 37 with four to seven goods, and it is even at about 53\% of the ratios tested (\texttt{parity.py}), which rules out a simple index argument.
+\item In half-shared prices (Section~\ref{sec:dual}), restricting the shared part to multiples of $v_1$, to multiples of $v_2$ or to their nonnegative combinations fails in some one-good moves with five to seven goods: in up to 1.0\% of them, depending on the form and the number of goods (\texttt{yform.py}).
+\end{itemize}
+
+\section{The dual of a gap and half-shared prices}\label{sec:dual}
+
+Fix agent~2's budget at $1$ and let agent~1's budget $R$ be common to both splits. By Farkas' lemma, $A$ and $B$ have no common weak CE ratio if and only if there are nonnegative weights $\alpha_X$ (bundles with $v_1>a$), $\beta_Y$ (bundles with $v_2>c$), $\sigma,\tau$ for $A$, and $\alpha'_X$ (bundles with $v_1>a'$), $\beta'_Y$ (bundles with $v_2>c'$), $\sigma',\tau'$ for $B$, such that
+\begin{align*}
+&\textstyle\sum\alpha_X\mathbf{1}_X+\sum\beta_Y\mathbf{1}_Y\le\sigma\mathbf{1}_S+\tau\mathbf{1}_T,\qquad
+\textstyle\sum\alpha'_X\mathbf{1}_X+\sum\beta'_Y\mathbf{1}_Y\le\sigma'\mathbf{1}_{S'}+\tau'\mathbf{1}_{T'},\\
+&\bar\alpha+\bar\alpha'\ge\sigma+\sigma',\qquad \bar\beta+\bar\beta'>\tau+\tau'.
+\end{align*}
+A gap is thus two fractional packings whose agent-1 surpluses and agent-2 surpluses add up across the two splits. Weighting each packing by $v_1$ or $v_2$ and using Lemma~\ref{lem:frontier} gives four linear inequalities in the four surpluses, and these can hold simultaneously. Any proof must therefore use the bundle structure, not only aggregate values. For a single split the same weighting does suffice: it proves Proposition~\ref{prop:value}.
+
+\paragraph{Half-shared prices.} A single shared price fails, and sharing prices on both $S$ and $T'$ (with $x$ priced separately) forces a single shared price, because of the rows for $S'$ in agent~1's family for $A$ and for $T$ in agent~2's family for $B$. The largest one-sided sharings are:
+
+\begin{conjecture}[half-shared prices]\label{conj:half}
+For a one-good move there is a ratio and prices $p$ for $A$ and $q$ for $B$ that coincide on $S$ (G1). Likewise there are such prices that coincide on $T'$ (G2).
+\end{conjecture}
+
+Under G1, fixing the shared prices on $S$ and the ratio decouples the remaining conditions of $A$ and $B$. The overlap would then follow from the intersection of two convex sets in dimension $|S|+1$, which invites a separating-hyperplane argument. In the dual, G1 pools the capacity of $S$ across the two packings, so it is a strictly stronger statement. G1 and G2 held in 5,760 random one-good moves, in every one-good move of the three hard markets above (including the nine-good market where a single price fails), and in annealing searches at five to nine goods (floating point). But the searches drove the feasible share interval of G1 to a single point at eight goods and that of G2 to $1/90$ at nine goods. We regard Conjecture~\ref{conj:half} as fragile.
+
+\section{Evidence for the overlap conjecture}\label{sec:evidence}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Test & Size & Result \\
+\midrule
+Exhaustive, exact (Theorem~\ref{thm:five}) & 4 and 5 goods & only $r=1$ fails \\
+Market-by-market exact cover & 6--10 goods, 10,000 markets & no failure at $r\neq 1$ (see text) \\
+Exact switching prices & 6--12 goods, 120,752 pairs & all overlap \\
+Annealing on window width & 6--8 goods, about 46,000 markets & no gap \\
+Annealing on overlap length & 4--8 goods & minimum $>0$ except touches at $1/2$ \\
+Adversarial boundary pairs & 7--10 goods, 726 pairs & all overlap \\
+Hunt against shortcut 5 & 5--8 goods & 107 shortcut failures, all overlap \\
+\bottomrule
+\end{tabular}
+\caption{Tests of the overlap conjecture. The first three rows end in exact rational certificates; the other rows are floating-point searches.}
+\end{table}
+
+In the second row, the program could not certify one window of ratios automatically in one of the 3,000 seven-good markets; a separate exact check covers that window (\texttt{check\_market7.py}). In the row on boundary pairs, a good is added to a random market so that a chosen Pareto optimal split and the split with the new good moved are consecutive and close to each other; this is the kind of market in which the nine-good counterexample of Section~\ref{sec:counter} was found.
+
+Three regularities stand out. First, every touch ($\mathrm{hi}_A=\mathrm{lo}_B$ to within $10^{-7}$) found in random markets with four to six goods (377 events) occurs at share $1/2$, which is the case covered by Theorem~\ref{thm:half}. Second, outside that case the smallest overlap found by annealing stays positive and shrinks slowly with $m$: about $1/15$ at four goods, $1/24$ at five, and between $1/18$ and $1/26$ at six to eight. Third, interval endpoints are small-denominator shares such as $1/2$, $1/3$, $2/5$ and $3/8$, which points to combinatorial (packing and counting) prices rather than value-based ones.
+
+\section{Conclusion and open directions}
+
+The two-agent case of competitive equilibrium from generic incomes reduces to the overlap of budget intervals for neighbouring Pareto optimal splits. That overlap is proved in the structural cases of Section~\ref{sec:proved}, for all markets with at most five goods, and for the large majority of random instances by explicit prices. Every explicit price family we tried eventually fails, while the overlap itself never has. A proof will probably have to be non-constructive, or to construct prices from the combinatorics of the two threshold families $\{X:v_1(X)>a\}$ and $\{Y:v_2(Y)>c'\}$, whose interaction is captured by Lemma~\ref{lem:frontier}. We see three concrete next steps:
+\begin{enumerate}
+\item prove the overlap for one-good moves, the case behind the hardest instances;
+\item extend the exhaustive verification to six goods, where there are 124,187 sorted additive orders \cite{Maclagan1998};
+\item test which of the structural facts of Section~\ref{sec:structure} survive with three agents. There, existence for almost all incomes holds for additive preferences with four goods and fails for some non-additive preferences \cite{SegalHalevi2020}, and a recent computer-assisted preprint, not peer reviewed, reports that it also fails for three additive agents with five goods \cite{Graham2026}.
+\end{enumerate}
+
+\paragraph{Code and data.} The programs and their saved outputs are in the public repository of this paper. Every exact claim in Sections~\ref{sec:five} and~\ref{sec:counter} is reproduced by a program listed in Appendix~\ref{app:code}, using rational arithmetic for the final certificates.
+
+\section{How this work was carried out}\label{sec:ai}
+
+This work was carried out by the author with the use of Claude (Anthropic) inside his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the AI
+system was used to derive and check the proofs, to write the programs, to run the computations and to draft
+the text. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.
+
+Status of the claims. Every statement and proof was derived again by hand in a separate AI-assisted reading.
+That reading found no error in a statement. It corrected the prices used in two proofs (Lemma~\ref{lem:ends}
+and Proposition~\ref{prop:points}), an inequality in the remark on packings, and the hypothesis of
+Theorem~\ref{thm:free}, and it added Lemma~\ref{lem:padding}; those changes are made in this version. All exact
+programs were run a second time in a separate run and reproduce the saved outputs. The tables behind
+Theorem~\ref{thm:five} were rebuilt from the enumeration of the orders onward, with the same counts. An
+independent program, written from the definitions and not from the first programs, confirms the two lists of
+orders, repeats the result for one to four goods on all pairs of orders and for five goods on a random sample
+of pairs, checks each of the five exact counterexamples and checks the explicit prices of Sections~\ref{sec:model} to~\ref{sec:proved} on random markets. The
+related literature was searched again and each reference was checked against the record of its publisher or
+registry. Nothing earlier was found for the reduction, for the proved cases of Section~\ref{sec:proved}, for
+the five-good theorem or for the counterexamples, apart from the results credited in the text.
+
+The following limits should be kept in mind. Theorem~\ref{thm:five} is computer-assisted. Its proof uses the
+published count of additive orders \cite{Maclagan1998} for the completeness of the list, and exact rational
+certificates that are checked by the programs and not by a proof assistant. The overlap conjecture and the
+stronger Conjecture~\ref{conj:strong} are open, and nothing is proved here for six or more goods beyond the
+structural cases of Section~\ref{sec:proved}. The counts of pairs without an equilibrium at equal budgets, the
+numerical refutations of Section~\ref{sec:counter}, the tests of Conjecture~\ref{conj:half} and all but the
+first three rows of the table in Section~\ref{sec:evidence} are floating-point results; they are evidence and
+not proofs. The random and annealing searches depend on the generators that were used, and their numbers are
+those of the saved runs. The theorem numbers of \cite{BNT2021} and \cite{SegalHalevi2020} are not quoted,
+because the results were read in the arXiv versions of those papers.
+
+\begin{thebibliography}{9}
+\bibitem{BNT2019} Babaioff, M., Nisan, N., and Talgam-Cohen, I. (2019). Competitive equilibrium with generic budgets: beyond additive. arXiv:1911.09992. \url{https://doi.org/10.48550/arXiv.1911.09992}
+\bibitem{BNT2021} Babaioff, M., Nisan, N., and Talgam-Cohen, I. (2021). Competitive equilibrium with indivisible goods and generic budgets. \emph{Mathematics of Operations Research}, 46(1), 382--403. \url{https://doi.org/10.1287/moor.2020.1062} (arXiv:1703.08150)
+\bibitem{Budish2011} Budish, E. (2011). The combinatorial assignment problem: approximate competitive equilibrium from equal incomes. \emph{Journal of Political Economy}, 119(6), 1061--1103. \url{https://doi.org/10.1086/664613}
+\bibitem{Graham2026} Graham, P. (2026). Competitive equilibrium can fail near equal budgets for three additive agents. Preprint, Zenodo. \url{https://doi.org/10.5281/zenodo.23972983}
+\bibitem{KPS1959} Kraft, C. H., Pratt, J. W., and Seidenberg, A. (1959). Intuitive probability on finite sets. \emph{The Annals of Mathematical Statistics}, 30(2), 408--419. \url{https://doi.org/10.1214/aoms/1177706260}
+\bibitem{Maclagan1998} Maclagan, D. (1998). Boolean term orders and the root system $B_n$. \emph{Order}, 15(3), 279--295. \url{https://doi.org/10.1023/A:1006207716298}
+\bibitem{SegalHalevi2020} Segal-Halevi, E. (2020). Competitive equilibrium for almost all incomes: existence and fairness. \emph{Autonomous Agents and Multi-Agent Systems}, 34(1), 26. \url{https://doi.org/10.1007/s10458-020-09444-z} (arXiv:1705.04212)
+\bibitem{Varian1974} Varian, H. R. (1974). Equity, envy, and efficiency. \emph{Journal of Economic Theory}, 9(1), 63--91. \url{https://doi.org/10.1016/0022-0531(74)90075-1}
+\end{thebibliography}
+
+\appendix
+\section{Replication}\label{app:code}
+
+The public repository holds the programs (\texttt{code/}), the saved outputs of the first run and of the second
+run (\texttt{outputs/}) and this paper. Python with \texttt{numpy} and \texttt{scipy} is needed; no network
+access is needed. Every final certificate is checked in exact rational arithmetic; floating-point linear
+programs are used only to find candidates. The script \texttt{code/run\_checks.sh} reruns the exact checks of
+Table~\ref{tab:scripts}. The program \texttt{code/independent\_checks.py} is the independent check described in
+Section~\ref{sec:ai}, and \texttt{code/check\_market7.py} is the separate check of one seven-good market
+mentioned in Section~\ref{sec:evidence}. The file \texttt{README.md} of the repository lists, for each number
+in the text, the saved output that contains it.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+Claim & Program (in \texttt{code/}) \\
+\midrule
+Value prices and explicit shares & \texttt{general/exact\_lemmas.py} \\
+Theorem~\ref{thm:half} & \texttt{general/caseI\_exact.py} \\
+Theorem~\ref{thm:single} and mirror & \texttt{general/gamma\_both\_exact.py}, \texttt{general/mirror\_exact.py} \\
+Lemma~\ref{lem:onegood}, Theorem~\ref{thm:free} & \texttt{general/move\_exact.py} \\
+Counting prices & \texttt{general/counting\_exact.py} \\
+Theorem~\ref{thm:five} & \texttt{exh/orders.py}, \texttt{upsets.py}, \texttt{exhaust.py}, \texttt{certify.py}, \texttt{sweep\_strict.py} \\
+Shared prices, five goods & \texttt{exh/switch\_keys.py}, \texttt{exh/switch\_solve.py} \\
+Counterexample 1 & \texttt{general/cert9.py}, \texttt{general/overlap9.py} \\
+Counterexample 2 & \texttt{general/famfail\_exact.py} \\
+Counterexample 3 & \texttt{general/packfail\_exact.py} \\
+Counterexample 4 & \texttt{general/xfree\_refute\_exact.py} \\
+Counterexample 5 & \texttt{general/dfail\_exact.py}, \texttt{general/dhunt.py} \\
+Half-shared prices & \texttt{general/jointfam.py}, \texttt{general/ghunt2.py} \\
+All of the above, independently & \texttt{independent\_checks.py} \\
+\bottomrule
+\end{tabular}
+\caption{Programs behind each claim.}\label{tab:scripts}
+\end{table}
+
+\end{document}

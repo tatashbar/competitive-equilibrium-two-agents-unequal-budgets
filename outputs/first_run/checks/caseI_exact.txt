@@ -1,0 +1,3 @@
+m 4 case-I pairs checked exactly: 183 all pass
+m 5 case-I pairs checked exactly: 42 all pass
+m 6 case-I pairs checked exactly: 6 all pass

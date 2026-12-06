@@ -1,0 +1,5 @@
+b 27/50 A restricted blocked: True  B restricted blocked: False
+b 109/200 A restricted blocked: True  B restricted blocked: False
+b 11/20 A restricted blocked: True  B restricted blocked: True
+b 111/200 A restricted blocked: True  B restricted blocked: False
+true A at 11/20: [Fraction(9, 40), Fraction(13, 40), Fraction(9, 40), Fraction(1, 10)]  true B at 11/20: [Fraction(9, 20), Fraction(11, 20), Fraction(0, 1), Fraction(0, 1)]

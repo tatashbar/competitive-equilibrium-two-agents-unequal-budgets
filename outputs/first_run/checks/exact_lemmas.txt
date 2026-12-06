@@ -1,0 +1,1 @@
+Lemma A exact checks: 1040 pass, 0 fail; Lemma B: 1040 pass, 0 fail; Lemma C (single-good pivot): 12 pass, 0 fail

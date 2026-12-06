@@ -1,0 +1,8 @@
+4 random {'moves': 1767, 'value': 1756, 'counting': 11, 'fail': 0}
+4 clustered {'moves': 1084, 'value': 881, 'counting': 203, 'fail': 0}
+5 random {'moves': 1492, 'value': 1485, 'counting': 7, 'fail': 0}
+5 clustered {'moves': 774, 'value': 702, 'counting': 72, 'fail': 0}
+6 random {'moves': 913, 'value': 909, 'counting': 4, 'fail': 0}
+6 clustered {'moves': 349, 'value': 325, 'counting': 24, 'fail': 0}
+7 random {'moves': 436, 'value': 434, 'counting': 2, 'fail': 0}
+7 clustered {'moves': 143, 'value': 143, 'counting': 0, 'fail': 0}

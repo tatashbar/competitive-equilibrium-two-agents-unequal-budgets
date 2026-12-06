@@ -1,0 +1,6 @@
+$ python overlap_adv.py 7 300 1 0
+8 goods 0.0 {'pairs': 263}
+
+real	0m31.508s
+user	0m0.092s
+sys	0m0.092s

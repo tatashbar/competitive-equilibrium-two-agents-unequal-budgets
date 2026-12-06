@@ -1,0 +1,46 @@
+{
+  "title": "Competitive equilibrium with unequal budgets for two agents with additive values: proved cases, counterexamples and an overlap conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>Two agents with strictly additive values divide a set of indivisible goods, each spending an artificial budget. Whether a competitive equilibrium exists for almost every budget ratio is an open question in the literature on competitive equilibrium with generic budgets. We reduce the question to a statement about pairs of neighbouring Pareto optimal allocations: their sets of supporting budget ratios must overlap. We prove the overlap in several structural cases, including pairs that straddle equal budgets and a new bundle that is a single good, we show that any gap would need a lopsided certificate, and we prove a computer-assisted theorem: with at most five goods an equilibrium exists at every budget ratio except equal budgets. We also give counterexamples to six natural shortcuts, five of them exact and rational, including a single shared price for both neighbours and explicit value or counting prices. The overlap itself held in every exact and adversarial test we ran, up to twelve goods. We state it as a conjecture and give a duality form that any proof must defeat.</p><p><strong>Status.</strong> Every statement and proof was derived again by hand in a separate AI-assisted reading, which found no error in a statement and corrected the prices used in two proofs, one inequality in a remark and one hypothesis. All exact programs were run a second time and reproduce the saved outputs. The tables behind the five-good theorem were rebuilt from the enumeration of the orders onward and are equal to the saved ones. An independent program, written from the definitions, confirms the lists of orders, repeats the result for one to four goods on all pairs of orders and for five goods on a random sample, and checks the five exact counterexamples and the explicit prices of the proved cases. The related literature was searched again and each reference was checked against the record of its publisher or registry. Limits: the overlap conjecture and the stronger conjecture (an equilibrium at every ratio other than one) are open, and nothing is proved for six or more goods beyond the structural cases; the five-good theorem is computer-assisted, its certificates are exact rational numbers checked by the programs and not by a proof assistant, and the completeness of the list of 516 additive orders rests on the published count (Maclagan 1998); the counts of pairs with no equilibrium at equal budgets, the three numerical refutations, the tests of half-shared prices and most rows of the evidence table are floating-point results, which are evidence and not proofs; that every Pareto optimal allocation is an equilibrium for some budgets, existence near equal budgets and existence for three and four goods are results of Babaioff, Nisan and Talgam-Cohen (2019, 2021) and Segal-Halevi (2020) and are used or cited, not claimed.</p><p><strong>How this work was carried out.</strong> This work was carried out by the author with the use of Claude (Anthropic) inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI system was used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and saved tables CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "competitive equilibrium",
+    "indivisible goods",
+    "Fisher market",
+    "generic budgets",
+    "fair division",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1287/moor.2020.1062",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1911.09992",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10458-020-09444-z",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1023/A:1006207716298",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

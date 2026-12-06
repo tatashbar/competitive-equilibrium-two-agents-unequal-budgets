@@ -1,0 +1,4 @@
+m 4 {'single pairs': 242, 'A weak CE at gamma*': 242, 'B weak CE at gamma*, same price': 242, 'both': 242}
+m 5 {'single pairs': 238, 'A weak CE at gamma*': 238, 'B weak CE at gamma*, same price': 238, 'both': 238}
+m 6 {'single pairs': 205, 'A weak CE at gamma*': 205, 'B weak CE at gamma*, same price': 205, 'both': 205}
+m 7 {'single pairs': 145, 'A weak CE at gamma*': 145, 'B weak CE at gamma*, same price': 145, 'both': 145}

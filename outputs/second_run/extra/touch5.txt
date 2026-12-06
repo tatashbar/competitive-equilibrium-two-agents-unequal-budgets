@@ -1,0 +1,6 @@
+$ python touch.py 5 1500 1
+5 {'1/2': 88}
+
+real	7m12.850s
+user	0m0.062s
+sys	0m0.185s

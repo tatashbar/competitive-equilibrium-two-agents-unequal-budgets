@@ -1,0 +1,4 @@
+m 4 {'mirror pairs': 260, 'both clear': 260}
+m 5 {'mirror pairs': 222, 'both clear': 222}
+m 6 {'mirror pairs': 190, 'both clear': 190}
+m 7 {'mirror pairs': 110, 'both clear': 110}

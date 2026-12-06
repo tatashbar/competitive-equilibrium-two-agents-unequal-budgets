@@ -1,0 +1,1 @@
+m=6: {'markets': 3000, 'pairs': 44571, 'exact_ok': 44571, 'lp_infeasible': 0, 'rational_fail': 0}, 81s

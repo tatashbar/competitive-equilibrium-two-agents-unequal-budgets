@@ -1,0 +1,4 @@
+m=4: bundle layout equal True; sorted orders saved 14, rebuilt 14, equal as sets True; labelled orders saved 336, rebuilt 336, equal as sets True
+m=4: interval programs 920, nonempty in the saved tables 352, entries that differ 0, largest difference of an end 0.00e+00
+m=5: bundle layout equal True; sorted orders saved 516, rebuilt 516, equal as sets True; labelled orders saved 61920, rebuilt 61920, equal as sets True
+m=5: interval programs 91050, nonempty in the saved tables 19601, entries that differ 0, largest difference of an end 0.00e+00

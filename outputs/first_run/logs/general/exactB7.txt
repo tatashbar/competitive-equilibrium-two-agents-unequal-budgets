@@ -1,0 +1,2 @@
+UNCOVERED INTERVAL 326/729 1/2 [10, 697, 209, 2202, 714, 371, 15] [50, 235, 52, 6593, 6482, 38, 170]
+m=7: {'markets': 3000, 'windows': 860, 'window_certified': 859, 'points_checked': 211, 'failures': 1}, 68s

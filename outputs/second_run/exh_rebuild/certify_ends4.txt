@@ -1,0 +1,6 @@
+$ python certify_ends.py 4
+m=4: strict endpoint prices certified exactly 0, failed 0, 3s
+
+real	0m8.496s
+user	0m0.046s
+sys	0m0.139s

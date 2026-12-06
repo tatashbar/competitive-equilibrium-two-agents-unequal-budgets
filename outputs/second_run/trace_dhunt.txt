@@ -1,0 +1,6 @@
+$ python trace_dhunt.py ../outputs/first_run/logs/general
+dhunt_5.txt DFAIL lines 35  parsed 35  with hi_A >= lo_B 35  smallest hi_A - lo_B 0.06943999999999995  distinct (S, x) 5
+dhunt_6.txt DFAIL lines 41  parsed 41  with hi_A >= lo_B 41  smallest hi_A - lo_B 0.0  distinct (S, x) 7
+dhunt_7.txt DFAIL lines 20  parsed 20  with hi_A >= lo_B 20  smallest hi_A - lo_B 0.026150000000000007  distinct (S, x) 7
+dhunt_8.txt DFAIL lines 11  parsed 11  with hi_A >= lo_B 11  smallest hi_A - lo_B 0.050000000000000044  distinct (S, x) 2
+total DFAIL lines 107  overlap held in all: True

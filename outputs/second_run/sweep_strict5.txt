@@ -1,0 +1,9 @@
+$ python sweep_strict.py 5
+ends above zero: ['1/5', '1/4', '1/3', '2/5', '1/2', '3/5', '2/3', '3/4', '4/5', '1', '5/4', '4/3', '3/2', '5/3', '2', '5/2', '3', '4', '5']
+m=5: pairs 31950720, pairs with an open gap 0
+ends that are not strictly inside any interval, with the number of pairs:
+  1: 415080
+
+real	5m5.821s
+user	0m0.061s
+sys	0m0.108s

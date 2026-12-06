@@ -1,0 +1,11 @@
+S and S+x are consecutive Pareto splits: (0, 0, 1, 1, 1, 0, 0, 0, 0) (0, 0, 1, 1, 1, 0, 0, 0, 1)
+EXACT certificate, denominators <= 10 ; rows used 9 ; combination ['1', '1', '1', '1', '1', '1', '1', '1', '1']
+   8 F (agent 1 prefers to S) (0, 0, 1, 0, 1, 0, 0, 1, 1)
+   6 F (agent 1 prefers to S) (0, 1, 1, 0, 1, 0, 0, 0, 1)
+   1 F (agent 1 prefers to S) (0, 1, 1, 1, 0, 0, 0, 0, 1)
+   10 F (agent 1 prefers to S) (1, 0, 0, 1, 1, 0, 0, 0, 1)
+   11 G (agent 2 prefers to T') (0, 1, 0, 1, 0, 1, 1, 1, 1)
+   8 G (agent 2 prefers to T') (1, 0, 1, 0, 0, 1, 1, 0, 1)
+   1 G (agent 2 prefers to T') (1, 1, 0, 1, 0, 0, 1, 1, 1)
+   1 G (agent 2 prefers to T') (1, 1, 0, 1, 0, 1, 0, 1, 1)
+   1 G (agent 2 prefers to T') (1, 1, 1, 0, 0, 1, 1, 0, 0)

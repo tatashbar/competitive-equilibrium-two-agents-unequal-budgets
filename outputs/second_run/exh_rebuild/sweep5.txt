@@ -1,0 +1,9 @@
+$ python sweep.py 5
+endpoint LPs done 233
+m=5: pairs 31950720, pairs with an open gap 0, pairs with some isolated failure 415080, 652s
+ratios r = b1/b2 where CE fails for some preference pair (count of pairs):
+  1: 415080
+
+real	10m57.955s
+user	0m0.030s
+sys	0m0.154s

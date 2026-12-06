@@ -1,0 +1,47 @@
+$ python check_market7.py
+goods 7  Pareto optimal splits 32
+  split [1]  float range (0.000000, 0.500000)  certified open interval (0, 1/2)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 1/2 : ['0', '1/2', '0', '1/2', '1/2', '0', '0']
+     strict prices at 1/4 : ['1/16', '1/4', '1/16', '3/8', '5/16', '1/16', '1/8']
+  split [1, 5]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '0', '2/3', '1/3', '1/3', '0']
+     strict prices at 1/3 : ['1/12', '1/4', '1/12', '5/12', '1/3', '1/12', '1/12']
+  split [0, 1, 5]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '0', '2/3', '1/3', '1/3', '0']
+     strict prices at 1/3 : ['1/24', '5/24', '1/12', '3/8', '11/24', '1/12', '1/12']
+  split [1, 2, 5]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '0', '2/3', '1/3', '1/3', '0']
+     strict prices at 1/3 : ['1/18', '1/6', '1/9', '7/18', '1/2', '1/18', '1/18']
+  split [0, 1, 2, 5]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '0', '2/3', '1/3', '1/3', '0']
+     strict prices at 1/3 : ['1/18', '1/6', '1/18', '11/18', '5/18', '1/18', '1/9']
+  split [1, 2, 5, 6]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '1/3', '2/3', '1/3', '0', '0']
+     strict prices at 1/3 : ['1/21', '2/21', '2/21', '8/21', '4/7', '1/21', '2/21']
+  split [0, 1, 2, 5, 6]  float range (0.000000, 0.666667)  certified open interval (0, 2/3)
+     weak prices at 0 : ['0', '0', '0', '1', '0', '0', '0']
+     weak prices at 2/3 : ['0', '1/3', '1/3', '2/3', '1/3', '0', '0']
+     strict prices at 1/3 : ['1/15', '1/15', '1/15', '2/5', '3/5', '1/15', '1/15']
+  split [3]  float range (0.500000, 1000000.000000)  certified open interval (1/2, 1000000)
+     weak prices at 1/2 : ['0', '0', '0', '1/2', '1/2', '0', '1/2']
+     weak prices at 1000000 : ['0', '0', '0', '1000000', '0', '0', '0']
+     strict prices at 2000001/4 : ['1/6', '1/6', '1/6', '2000001/4', '1/6', '1/6', '1/6']
+  split [3, 5]  float range (0.500000, 1000000.000000)  certified open interval (1/2, 1000000)
+     weak prices at 1/2 : ['0', '0', '0', '1/2', '1/2', '0', '1/2']
+     weak prices at 1000000 : ['0', '1/3', '0', '2999999/3', '1/3', '1/3', '0']
+     strict prices at 2000001/4 : ['1/7', '2/7', '1/7', '14000003/28', '2/7', '1/7', '1/7']
+  split [0, 3, 5]  float range (0.500000, 1000000.000000)  certified open interval (1/2, 1000000)
+     weak prices at 1/2 : ['0', '1/2', '0', '1/2', '1/2', '0', '0']
+     weak prices at 1000000 : ['0', '1/3', '1/6', '2999999/3', '1/3', '1/6', '1/6']
+     strict prices at 2000001/4 : ['1/12', '1/3', '1/6', '500000', '1/3', '1/6', '1/6']
+  split [2, 3, 5]  float range (0.500000, 1000000.000000)  certified open interval (1/2, 1000000)
+     weak prices at 1/2 : ['0', '1/2', '0', '1/2', '1/2', '0', '0']
+     weak prices at 1000000 : ['0', '2/5', '1/5', '4999998/5', '2/5', '1/5', '0']
+     strict prices at 2000001/4 : ['1/10', '2/5', '1/5', '4999999/10', '2/5', '1/10', '1/10']
+window [326/729, 1/2] covered exactly: True

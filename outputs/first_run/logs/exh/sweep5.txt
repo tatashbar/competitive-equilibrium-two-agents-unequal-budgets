@@ -1,0 +1,4 @@
+endpoint LPs done 43
+m=5: pairs 31950720, pairs with an open gap 0, pairs with some isolated failure 415080, 112s
+ratios r = b1/b2 where CE fails for some preference pair (count of pairs):
+  1: 415080

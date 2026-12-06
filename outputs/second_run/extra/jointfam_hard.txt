@@ -1,0 +1,16 @@
+$ python jointfam_hard.py
+cand9 [3] 4 full True shared True G1 True G2 True
+cand9 [2, 3, 4] 8 full True shared False G1 True G2 True
+cand9 [0, 1, 2, 3, 4, 7] 8 full True shared True G1 True G2 True
+cand9 [0, 1, 2, 3, 4, 7, 8] 5 full True shared True G1 True G2 True
+xfree [2, 5] 3 full True shared False G1 True G2 True
+xfree [2, 3, 4, 5] 1 full True shared True G1 True G2 True
+dfail [2] 0 full True shared True G1 True G2 True
+dfail [0, 2] 4 full True shared True G1 True G2 True
+dfail [2, 5] 0 full True shared True G1 True G2 True
+dfail [0, 2, 5] 4 full True shared True G1 True G2 True
+dfail [1, 2, 3, 5] 0 full True shared True G1 True G2 True
+
+real	0m5.291s
+user	0m0.061s
+sys	0m0.170s

@@ -1,0 +1,5 @@
+1: neighbour overlap 0.142857 at 0.1429,0.0000
+1: neighbour overlap 0.111111 at 0.4444,0.3333
+1: neighbour overlap 0.055556 at 0.5556,0.5000
+22: neighbour overlap 0.000000 at 0.5000,0.5000
+done 6 3149 best neighbour overlap 0.0

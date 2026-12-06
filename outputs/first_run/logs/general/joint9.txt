@@ -1,0 +1,1 @@
+m=9: {'pairs': 702, 'joint': 702, 'nojoint': 0} []

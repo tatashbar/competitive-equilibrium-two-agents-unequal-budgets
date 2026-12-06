@@ -1,0 +1,1 @@
+m=6: {'markets': 5000, 'windows': 1672, 'window_one_split': 1672, 'points_checked': 523, 'failures': 0}, 230s

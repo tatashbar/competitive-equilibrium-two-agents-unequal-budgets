@@ -1,0 +1,17 @@
+1. Additive orders: the saved weight vectors give 14 distinct orders for four goods and 516 for five, all sorted and without ties (exact).
+2. m = 1: all 1 pairs of orders checked; a CE exists at every share except 1/2; 1 pairs have none at share 1/2.
+2. m = 2: all 2 pairs of orders checked; a CE exists at every share except 1/2; 1 pairs have none at share 1/2.
+2. m = 3: all 24 pairs of orders checked; a CE exists at every share except 1/2; 8 pairs have none at share 1/2.
+2. m = 4: all 4704 pairs of orders checked; a CE exists at every share except 1/2; 468 pairs have none at share 1/2.
+4.1 Nine goods: consecutive Pareto optimal splits; the nine-row certificate sums to the all-ones vector, so no price supports both; each split is a strict CE at ratios 1 and 1/2; the intervals found are (1/6, 6/5) and (2/5, 7/4), with verified weak prices at the ends.
+4.2 Four goods: consecutive; at share 11/20 the four-number price family is infeasible for both splits (exact Farkas certificates with nonnegative weights); the printed prices support both as weak CE.
+4.3 Packing: the optimum is exactly 7/5 (a packing and a dual of that value); with load at least one on the set {1,2,4,6,7} it is at most 11/8 (rational dual).
+4.4 Six goods: consecutive one-good move; with the moved good free, A needs share at most 3/7 and B at least 1/2 (rational duals); the printed prices make both strict CE at share 9/20.
+4.5 Six goods: consecutive one-good move; the largest explicit share for A is 119937/200000 and the smallest for B is 664299/1064614; the printed prices make both strict CE at share 3/5.
+5. Proved cases: on 300 random markets with three to six goods (2578 consecutive pairs, 37 of them straddling equal budgets) the prices of the lemmas and theorems of Sections 2 to 4 support the splits as stated (exact).
+3. m = 5: 300 pairs of orders drawn at random; a CE exists at every share except 1/2 in each; 2 of them have none at share 1/2 (the full count in the paper is 415,080 of 31,950,720, that is 0.0130; here 0.0067).
+All independent checks passed.
+
+real	2m37.178s
+user	0m0.061s
+sys	0m0.093s

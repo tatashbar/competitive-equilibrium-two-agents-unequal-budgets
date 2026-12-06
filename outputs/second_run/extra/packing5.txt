@@ -1,0 +1,10 @@
+$ python packing.py 5 300 1
+  hi mismatch: LP 0.16667 packing 0.2
+  hi mismatch: LP 0.25 packing 0.33333
+  hi mismatch: LP 0.66667 packing 1.0
+  hi mismatch: LP 0.66667 packing 1.0
+5 {'splits': 3443, 'hi matches packing': np.int64(2636), 'lo matches packing': np.int64(2648), 'shown': 4}
+
+real	1m36.667s
+user	0m0.077s
+sys	0m0.107s
