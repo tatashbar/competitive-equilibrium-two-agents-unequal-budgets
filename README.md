@@ -48,7 +48,7 @@ Talgam-Cohen 2021; Segal-Halevi 2020).
   Maclagan (1998). The five-good theorem uses the number 516 to know that the list of orders is complete.
 - Two earlier examples in which simple value-based prices give no equilibrium although one exists (seven and
   eight goods): Babaioff, Nisan and Talgam-Cohen (2021).
-- No earlier statement was found of the reduction, of the proved cases of Section 4, of the five-good theorem
+- We did not find an earlier statement of the reduction, of the proved cases of Section 4, of the five-good theorem
   or of the six counterexamples.
 
 ## Limits
@@ -138,15 +138,14 @@ programs in `code/general/` are the searches and trials made along the way; they
 
 ## How this work was carried out
 
-This work was carried out by the author with the use of Claude (Anthropic) inside his own AI modeling tool,
+The modeling work in this paper was carried out by the author with the use of Claude (Anthropic) inside his own AI modeling tool,
 [Economic Modeling Studio](https://github.com/tatashbar/Economic-Modeling-Studio) ("The Studio"), under the
 author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue and set the standards of verification. Under that direction the AI system was
 used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The
 author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
-Every statement and proof was derived again by hand in a separate AI-assisted reading, which found no error in
-a statement and corrected the prices used in two proofs, one inequality in a remark and one hypothesis. All
+Every statement and every proof was derived again in a separate AI-assisted check. All
 exact programs were run a second time and reproduce the saved outputs; the five-good tables were rebuilt from
 the enumeration of the orders onward and are equal to the saved ones.
 
