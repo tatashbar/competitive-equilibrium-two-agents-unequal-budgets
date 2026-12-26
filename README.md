@@ -142,7 +142,7 @@ The modeling work in this paper was carried out by the author with the use of Cl
 [Economic Modeling Studio](https://github.com/tatashbar/Economic-Modeling-Studio) ("The Studio"), under the
 author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue and set the standards of verification. Under that direction the AI system was
-used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted checks of the arguments, with corrections where needed. The
+used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The
 author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 Every statement and every proof was derived again in a separate AI-assisted check. All
